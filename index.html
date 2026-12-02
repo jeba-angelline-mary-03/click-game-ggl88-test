@@ -1,9 +1,104 @@
 <!DOCTYPE html>
 <html>
-<head><title>Click Game</title></head>
+<head>
+<title>Golden Slots</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #d81b60, #880e4f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .machine {
+    background: #4a148c;
+    border: 6px solid gold;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    width: 360px;
+  }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    color: gold;
+    font-weight: bold;
+    margin-bottom: 16px;
+  }
+  .reels {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #1a0033;
+    border: 4px solid gold;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .reel {
+    width: 80px;
+    height: 80px;
+    background: #fff8e1;
+    border: 3px solid gold;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    transition: filter 0.05s linear;
+  }
+  .reel.spinning {
+    filter: blur(2px);
+    animation: shake 0.1s infinite;
+  }
+  @keyframes shake {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+    100% { transform: translateY(0); }
+  }
+  #spinBtn {
+    margin-top: 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 14px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  #spinBtn:disabled {
+    background: #555;
+    cursor: not-allowed;
+  }
+  #winBanner {
+    margin-top: 16px;
+    background: #b71c1c;
+    border: 3px solid gold;
+    border-radius: 10px;
+    padding: 10px;
+    color: gold;
+    font-weight: bold;
+    display: none;
+    cursor: pointer;
+  }
+</style>
+</head>
 <body>
-  <h1 id="score">Score: 0</h1>
-  <button id="clickBtn">Click me</button>
+  <div class="machine">
+    <div class="hud">
+      <span id="balance">Balance: 100</span>
+      <span>Bet: 10</span>
+    </div>
+    <div class="reels">
+      <div class="reel" id="reel0">🍒</div>
+      <div class="reel" id="reel1">7️⃣</div>
+      <div class="reel" id="reel2">🍇</div>
+    </div>
+    <div id="winBanner">YOU WIN 50! Tap here to dismiss</div>
+    <button id="spinBtn">SPIN</button>
+  </div>
   <script src="game.js"></script>
 </body>
 </html>

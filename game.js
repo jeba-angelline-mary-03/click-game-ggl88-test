@@ -1,5 +1,73 @@
-let score = 0;
-document.getElementById("clickBtn").addEventListener("click", () => {
-  score += 1;
-  document.getElementById("score").textContent = "Score: " + score;
+const SYMBOLS = ["🍒", "7️⃣", "🍇", "🍋", "🔔"];
+const reels = [
+  document.getElementById("reel0"),
+  document.getElementById("reel1"),
+  document.getElementById("reel2"),
+];
+const spinBtn = document.getElementById("spinBtn");
+const winBanner = document.getElementById("winBanner");
+const balanceEl = document.getElementById("balance");
+
+let balance = 100;
+const BET = 10;
+
+function randomSymbol() {
+  return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+}
+
+function playTone(freq, durationMs) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.value = freq;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0.2, ctx.currentTime);
+  osc.start();
+  osc.stop(ctx.currentTime + durationMs / 1000);
+  setTimeout(() => ctx.close(), durationMs + 100);
+}
+
+function spin() {
+  winBanner.style.display = "none";
+  spinBtn.disabled = true;
+  balance -= BET;
+  balanceEl.textContent = "Balance: " + balance;
+
+  reels.forEach((reel) => reel.classList.add("spinning"));
+
+  let ticks = 0;
+  const spinInterval = setInterval(() => {
+    reels.forEach((reel) => {
+      reel.textContent = randomSymbol();
+    });
+    ticks += 1;
+  }, 80);
+  playTone(440, 1500);
+
+  setTimeout(() => {
+    clearInterval(spinInterval);
+    reels.forEach((reel) => reel.classList.remove("spinning"));
+
+    const win = Math.random() < 0.5;
+    const finalSymbols = win
+      ? [SYMBOLS[0], SYMBOLS[0], SYMBOLS[0]]
+      : [randomSymbol(), randomSymbol(), randomSymbol()];
+    reels.forEach((reel, i) => {
+      reel.textContent = finalSymbols[i];
+    });
+
+    if (win) {
+      balance += 50;
+      balanceEl.textContent = "Balance: " + balance;
+      winBanner.style.display = "block";
+      playTone(880, 400);
+    }
+    spinBtn.disabled = false;
+  }, 1500);
+}
+
+spinBtn.addEventListener("click", spin);
+winBanner.addEventListener("click", () => {
+  winBanner.style.display = "none";
 });

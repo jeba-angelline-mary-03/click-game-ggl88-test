@@ -1,4 +1,10 @@
-const SYMBOLS = ["🍒", "7️⃣", "🍇", "🍋", "🔔"];
+const SYMBOLS = [
+  { label: "CHERRY", color: "#c62828" },
+  { label: "SEVEN", color: "#f9a825" },
+  { label: "GRAPE", color: "#6a1b9a" },
+  { label: "LEMON", color: "#fbc02d" },
+  { label: "BELL", color: "#ef6c00" },
+];
 const reels = [
   document.getElementById("reel0"),
   document.getElementById("reel1"),
@@ -13,6 +19,11 @@ const BET = 10;
 
 function randomSymbol() {
   return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+}
+
+function setReel(reel, symbol) {
+  reel.textContent = symbol.label;
+  reel.style.background = symbol.color;
 }
 
 function playTone(freq, durationMs) {
@@ -36,12 +47,8 @@ function spin() {
 
   reels.forEach((reel) => reel.classList.add("spinning"));
 
-  let ticks = 0;
   const spinInterval = setInterval(() => {
-    reels.forEach((reel) => {
-      reel.textContent = randomSymbol();
-    });
-    ticks += 1;
+    reels.forEach((reel) => setReel(reel, randomSymbol()));
   }, 80);
   playTone(440, 1500);
 
@@ -53,9 +60,7 @@ function spin() {
     const finalSymbols = win
       ? [SYMBOLS[0], SYMBOLS[0], SYMBOLS[0]]
       : [randomSymbol(), randomSymbol(), randomSymbol()];
-    reels.forEach((reel, i) => {
-      reel.textContent = finalSymbols[i];
-    });
+    reels.forEach((reel, i) => setReel(reel, finalSymbols[i]));
 
     if (win) {
       balance += 50;

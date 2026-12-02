@@ -1,10 +1,37 @@
-const SYMBOLS = [
-  { label: "CHERRY", color: "#c62828" },
-  { label: "SEVEN", color: "#f9a825" },
-  { label: "GRAPE", color: "#6a1b9a" },
-  { label: "LEMON", color: "#fbc02d" },
-  { label: "BELL", color: "#ef6c00" },
-];
+const CHERRY_SVG = `<svg viewBox="0 0 64 64" width="48" height="48">
+  <path d="M30 28 Q30 10 40 6" stroke="#2e7d32" stroke-width="3" fill="none"/>
+  <circle cx="22" cy="44" r="12" fill="#e53935"/>
+  <circle cx="40" cy="48" r="12" fill="#c62828"/>
+</svg>`;
+
+const SEVEN_SVG = `<svg viewBox="0 0 64 64" width="48" height="48">
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="#f9a825"/>
+  <text x="32" y="46" font-size="36" font-weight="bold" text-anchor="middle" fill="#4a148c">7</text>
+</svg>`;
+
+const GRAPE_SVG = `<svg viewBox="0 0 64 64" width="48" height="48">
+  <path d="M34 20 Q34 8 44 4" stroke="#2e7d32" stroke-width="3" fill="none"/>
+  <circle cx="26" cy="22" r="8" fill="#8e24aa"/>
+  <circle cx="38" cy="22" r="8" fill="#8e24aa"/>
+  <circle cx="20" cy="34" r="8" fill="#6a1b9a"/>
+  <circle cx="32" cy="34" r="8" fill="#6a1b9a"/>
+  <circle cx="44" cy="34" r="8" fill="#6a1b9a"/>
+  <circle cx="26" cy="46" r="8" fill="#4a148c"/>
+  <circle cx="38" cy="46" r="8" fill="#4a148c"/>
+</svg>`;
+
+const LEMON_SVG = `<svg viewBox="0 0 64 64" width="48" height="48">
+  <ellipse cx="32" cy="32" rx="22" ry="16" fill="#fdd835"/>
+  <ellipse cx="32" cy="32" rx="22" ry="16" fill="none" stroke="#f9a825" stroke-width="2"/>
+</svg>`;
+
+const BELL_SVG = `<svg viewBox="0 0 64 64" width="48" height="48">
+  <path d="M32 8 a16 16 0 0 1 16 16 v10 a16 10 0 0 0 6 8 h-44 a16 10 0 0 0 6 -8 v-10 a16 16 0 0 1 16 -16 z" fill="#f9a825"/>
+  <circle cx="32" cy="54" r="4" fill="#f9a825"/>
+</svg>`;
+
+const SYMBOLS = [CHERRY_SVG, SEVEN_SVG, GRAPE_SVG, LEMON_SVG, BELL_SVG];
+
 const reels = [
   document.getElementById("reel0"),
   document.getElementById("reel1"),
@@ -21,9 +48,8 @@ function randomSymbol() {
   return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
 }
 
-function setReel(reel, symbol) {
-  reel.textContent = symbol.label;
-  reel.style.background = symbol.color;
+function setReel(reel, symbolSvg) {
+  reel.innerHTML = symbolSvg;
 }
 
 function playTone(freq, durationMs) {
@@ -58,7 +84,7 @@ function spin() {
 
     const win = Math.random() < 0.5;
     const finalSymbols = win
-      ? [SYMBOLS[0], SYMBOLS[0], SYMBOLS[0]]
+      ? [CHERRY_SVG, CHERRY_SVG, CHERRY_SVG]
       : [randomSymbol(), randomSymbol(), randomSymbol()];
     reels.forEach((reel, i) => setReel(reel, finalSymbols[i]));
 
@@ -76,3 +102,7 @@ spinBtn.addEventListener("click", spin);
 winBanner.addEventListener("click", () => {
   winBanner.style.display = "none";
 });
+
+setReel(reels[0], CHERRY_SVG);
+setReel(reels[1], SEVEN_SVG);
+setReel(reels[2], GRAPE_SVG);
